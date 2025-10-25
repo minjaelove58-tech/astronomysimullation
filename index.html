@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Binary & Exoplanet Simulator (pygbag)</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden;
+      color: white;
+      font-family: sans-serif;
+    }
+    canvas {
+      display: block;
+      margin: auto;
+      background: black;
+    }
+    #loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 22px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">🚀 Loading Python Simulation...</div>
+  <canvas id="pygame-canvas" width="1600" height="900"></canvas>
+
+  <script type="application/javascript">
+    // pygbag 환경 설정
+    var pyconfig = {
+      main: "main.py",
+      canvas: document.getElementById("pygame-canvas")
+    };
+
+    // pygbag 로더
+    const script = document.createElement("script");
+    script.src = "https://pygame-web.github.io/archives/0.8/pygbag.js";
+    document.body.appendChild(script);
+
+    // 로딩 메시지 제거
+    window.addEventListener("pygbagstart", () => {
+      document.getElementById("loading").style.display = "none";
+    });
+  </script>
+</body>
+</html>
